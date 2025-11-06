@@ -1,26 +1,29 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400&display=swap");
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --font-space-grotesk: Space Grotesk, "sans-serif";
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --text-p-mob: 1rem;
+  --text-h4-mob: 1.125rem;
+  --text-h3-mob: 1.625rem;
+  --text-h2-mob: 2.25rem;
+  --text-h1-mob: 2.688rem;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+  --text-p-tab: 1.0625rem;
+  --text-h4-tab: 1.1875rem;
+  --text-h3-tab: 1.6875rem;
+  --text-h2-tab: 2.3125rem;
+  --text-h1-tab: 3rem;
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  --text-p-desk: 1.125rem;
+  --text-h4-desk: 1.25rem;
+  --text-h3-desk: 1.875rem;
+  --text-h2-desk: 2.5rem;
+  --text-h1-desk: 3.75rem;
+
+  --color-accent: #b9ff66;
+  --color-dark: #191a23;
+  --color-light: #f3f3f3;
 }
