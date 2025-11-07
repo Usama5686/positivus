@@ -25,7 +25,6 @@ export default function Home() {
 
         <Services />
 
-        {/* Lets make things happen Section */}
         <div className="bg-light relative mt-[6.969rem] flex flex-col-reverse items-center rounded-[2.813rem] p-15 lg:flex-row">
           <div className="space-y-10 text-center lg:w-125 lg:text-left">
             <h3 className="lg:text-h3-desk text-2xl font-extrabold sm:text-4xl md:text-6xl">
@@ -48,13 +47,11 @@ export default function Home() {
         </div>
 
         <CaseStudies />
-        {/* Our Working Process */}
+
         <Accordion />
 
-        {/* Team */}
         <Teams />
 
-        {/* Testimonials */}
         <div>
           <SectionHeading
             heading="Testimonials"
@@ -66,10 +63,8 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Contact Us */}
         <ContactUs />
 
-        {/* Footer */}
         <Footer />
       </div>
     </div>

@@ -1,16 +1,19 @@
 import Image from "next/image";
+import ScrollFade from "./animation/ScrollFade";
 
 function LogoTypes({ company, name }: { company: any; name: string }) {
   return (
-    <Image
-      src={company}
-      alt={name}
-      width={124}
-      height={48}
-      loading="eager"
-      priority
-      className="h-auto brightness-105 grayscale filter"
-    />
+    <ScrollFade direction="up">
+      <Image
+        src={company}
+        alt={name}
+        width={124}
+        height={48}
+        loading="eager"
+        priority
+        className="h-auto brightness-105 grayscale filter"
+      />
+    </ScrollFade>
   );
 }
 

@@ -1,11 +1,42 @@
+"use client";
 import Image from "next/image";
-import React from "react";
+import { useEffect, useState } from "react";
 import Button from "./Button";
+import { useAnimation, motion } from "motion/react";
+import { useInView } from "react-intersection-observer";
+import { delay } from "motion";
 
 const navItems = ["About Us", "Services", "Use Cases", "Pricing", "Blog"];
 function Footer() {
+  const [ref, inView] = useInView({ threshold: 0.2, triggerOnce: true });
+  const controls = useAnimation();
+
+  // Animation direction logic
+  const variants = {
+    hidden: {
+      opacity: 0,
+      y: 220,
+      x: 0,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      x: 0,
+      transition: { duration: 0.5, easeOut: "easeOut", delay: 0.2 },
+    },
+  };
+
+  useEffect(() => {
+    if (inView) controls.start("visible");
+  }, [inView, controls]);
   return (
-    <footer className="mt-[140px] rounded-t-4xl bg-black p-12 text-white md:p-[60px]">
+    <motion.footer
+      ref={ref}
+      variants={variants}
+      initial="hidden"
+      animate={controls}
+      className="mt-[140px] rounded-t-4xl bg-black p-12 text-white md:p-[60px]"
+    >
       <div className="mx-auto flex max-w-7xl items-start justify-between py-6 lg:items-center lg:py-0">
         {/* logo */}
 
@@ -89,7 +120,7 @@ function Footer() {
         © 2023 Positivus. All Rights Reserved.
         <span className="ml-10">Privacy Policy</span>
       </p>
-    </footer>
+    </motion.footer>
   );
 }
 

@@ -61,13 +61,15 @@ function Teams() {
         text2="successful digital marketing strategies"
       />
       <div className="mt-20 grid grid-cols-1 place-items-center gap-10 md:grid-cols-2 lg:grid-cols-3">
-        {teams.map(({ id, name, title, image, description }) => (
+        {teams.map(({ id, name, title, image, description }, index) => (
           <TeamCard
             key={id}
             name={name}
             title={title}
             description={description}
             image={image}
+            index={index}
+            length={teams.length}
           />
         ))}
       </div>

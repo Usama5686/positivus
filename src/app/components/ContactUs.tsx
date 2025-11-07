@@ -1,25 +1,51 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import vectorArt from "@/../public/assets/Illustration.svg"; // <-- your SVG file path
 import SectionHeading from "./SectionHeading";
 
+import { motion, useAnimation } from "framer-motion";
+import { useInView } from "react-intersection-observer";
+
 export default function ContactUs() {
   const [selected, setSelected] = useState("say-hi");
+  const [ref, inView] = useInView({ threshold: 0.5, triggerOnce: true });
+  const controls = useAnimation();
+
+  // Animation direction logic
+  const variants = {
+    hidden: {
+      opacity: 0,
+      y: 0,
+      x: -80,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      x: 0,
+      transition: { duration: 0.5, easeOut: "easeOut", delay: 0.1 },
+    },
+  };
+
+  useEffect(() => {
+    if (inView) controls.start("visible");
+  }, [inView, controls]);
 
   return (
-    <div>
+    <div ref={ref}>
       <SectionHeading
         heading="Contact Us"
         text1="Connect with Us: Let's Discuss Your "
         text2="Digital Marketing Needs"
       />
-      <div className="bg-light relative mx-auto mt-20 flex w-full max-w-5xl flex-col items-center justify-between rounded-[45px] p-6 py-10 shadow-sm md:flex-row md:p-12 md:pl-14 lg:max-w-full lg:pl-26">
-        {/* Left Side - Form */}
-        <form className="bg-pink w-full max-w-md flex-1 space-y-[25px]">
-          {/* Radio Buttons */}
+      <div className="bg-light relative mx-auto mt-20 flex w-full max-w-5xl flex-col items-center justify-between overflow-hidden rounded-[45px] p-6 py-10 shadow-sm md:flex-row md:p-12 md:pl-14 lg:max-w-full lg:pl-26">
+        <motion.form
+          variants={variants}
+          initial="hidden"
+          animate={controls}
+          className="bg-pink w-full max-w-md flex-1 space-y-[25px]"
+        >
           <div className="mb-10 flex items-center gap-6">
-            {/* Say Hi */}
             <label className="flex cursor-pointer items-center gap-2 select-none">
               <input
                 type="radio"
@@ -43,7 +69,6 @@ export default function ContactUs() {
               </span>
             </label>
 
-            {/* Get a Quote */}
             <label className="flex cursor-pointer items-center gap-2 select-none">
               <input
                 type="radio"
@@ -68,7 +93,6 @@ export default function ContactUs() {
             </label>
           </div>
 
-          {/* Input Fields */}
           <div>
             <label className="mb-1 block text-sm font-medium text-gray-800">
               Name
@@ -111,20 +135,37 @@ export default function ContactUs() {
           >
             Send Message
           </button>
-        </form>
+        </motion.form>
 
         {/* Right Side - Vector SVG */}
 
-        <div className="absolute -right-46 hidden md:inline-flex lg:-right-52">
+        <motion.div
+          variants={{
+            hidden: {
+              opacity: 0,
+              y: 0,
+              x: 80,
+            },
+            visible: {
+              opacity: 1,
+              y: 0,
+              x: 0,
+              transition: { duration: 0.5, ease: "easeOut", delay: 0.1 },
+            },
+          }}
+          initial="hidden"
+          animate={controls}
+          className="absolute -right-46 hidden md:inline-flex lg:-right-70"
+        >
           <Image
             src={vectorArt}
             alt="Decorative vector art"
             width={648}
             height={648}
-            className="md:w-[400px] lg:w-[450px]"
+            className="md:w-[400px] lg:w-[600px]"
             priority
           />
-        </div>
+        </motion.div>
       </div>
     </div>
   );

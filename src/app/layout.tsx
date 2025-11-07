@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     title: "Positivus – Digital Marketing Agency",
     description:
       "Explore how we help businesses grow through powerful digital marketing solutions.",
-    url: "https://yourproject.vercel.app",
+    url: "https://positivus-chi-one.vercel.app",
     siteName: "Positivus",
   },
   twitter: {
@@ -25,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className="font-space-grotesk" suppressHydrationWarning>
         {children}
       </body>

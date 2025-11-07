@@ -13,11 +13,13 @@ const CaseStudy = ({
       <p className="text-p-desk text-gray-300">{description}</p>
       <a
         href="#"
-        className="text-accent mt-4 flex inline-block items-center font-semibold"
+        className="group text-accent mt-4 flex w-fit items-center font-semibold"
       >
         <div className="text-accent sm mb-5 flex space-x-4 lg:mb-0">
-          <span>{linkText}</span>
-          <ArrowRightIcon className="h-6 w-6 -rotate-45" />
+          <span className="transition duration-150 group-hover:underline group-focus:underline">
+            {linkText}
+          </span>
+          <ArrowRightIcon className="h-6 w-6 -rotate-45 transition-transform duration-200 group-hover:rotate-0 group-focus:rotate-0" />
         </div>
       </a>
     </div>

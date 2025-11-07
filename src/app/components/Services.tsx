@@ -1,4 +1,3 @@
-import React from "react";
 import ServiceCard from "./ServiceCard";
 import content from "@/../public/assets/illustrations/content.svg";
 import email from "@/../public/assets/illustrations/email.svg";
@@ -27,8 +26,15 @@ function Services() {
       />
 
       <div className="mt-23 grid auto-rows-fr grid-cols-1 place-items-center gap-10 lg:grid-cols-2">
-        {_services.map(({ id, h1, h2, image, bg }) => (
-          <ServiceCard key={id} h1={h1} h2={h2} image={image} bg={bg} />
+        {_services.map(({ id, h1, h2, image, bg }, index) => (
+          <ServiceCard
+            key={id}
+            h1={h1}
+            h2={h2}
+            image={image}
+            bg={bg}
+            index={index}
+          />
         ))}
       </div>
     </div>

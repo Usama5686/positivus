@@ -63,7 +63,10 @@ export default function Testimonials() {
 
       {/* dots */}
       <div className="mt-10 flex items-center justify-around">
-        <button onClick={prev} className="text-light cursor-pointer">
+        <button
+          onClick={prev}
+          className="hover:text-light cursor-pointer text-gray-400"
+        >
           <ArrowLeftIcon className="h-5 w-5" />
         </button>
         <div className="flex space-x-5">
@@ -85,7 +88,10 @@ export default function Testimonials() {
           ))}
         </div>
 
-        <button onClick={next} className="text-light cursor-pointer">
+        <button
+          onClick={next}
+          className="hover:text-light cursor-pointer text-gray-400"
+        >
           <ArrowRightIcon className="h-5 w-5" />
         </button>
       </div>

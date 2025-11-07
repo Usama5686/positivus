@@ -30,7 +30,12 @@ export default function Navbar() {
         {/* desktop nav */}
         <div className="lg:text-p-tab xl:text-p-desk text-dark hidden items-center space-x-10 font-light lg:flex">
           {navItems.map((item) => (
-            <span key={item}>{item}</span>
+            <span
+              key={item}
+              className="transform cursor-pointer transition delay-100 duration-200 hover:text-lime-500"
+            >
+              {item}
+            </span>
           ))}
           <Button text="Request a quote" background="light" />
         </div>
@@ -46,7 +51,12 @@ export default function Navbar() {
       <DisclosurePanel className="px-6 pb-6 lg:hidden">
         <div className="text-p-desk text-dark flex flex-col space-y-4 font-light">
           {navItems.map((item) => (
-            <span key={item}>{item}</span>
+            <span
+              key={item}
+              className="transform cursor-pointer transition delay-100 duration-200 hover:text-lime-500"
+            >
+              {item}
+            </span>
           ))}
           <Button text="Request a quote" background="light" />
         </div>

@@ -58,7 +58,7 @@ function Accordion() {
         {accordionData.map((item) => (
           <div key={item.id}>
             <div
-              className={`cursor-pointer rounded-3xl transition-colors duration-300 lg:rounded-[45px] ${openId === item.id ? "bg-accent" : "bg-light text-gray-800 shadow-md"} border border-b-6 px-10 py-5 md:px-[60px] md:py-[41px]`}
+              className={`hover:bg-accent transform cursor-pointer rounded-3xl transition-colors delay-75 duration-300 lg:rounded-[45px] ${openId === item.id ? "bg-accent" : "bg-light text-gray-800 shadow-md"} border border-b-6 px-10 py-5 md:px-[60px] md:py-[41px]`}
               onClick={() => toggleAccordion(item.id)}
             >
               <div className="flex items-center justify-between">
